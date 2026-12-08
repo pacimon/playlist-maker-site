@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL Playlist Maker</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+         line-height: 1.8; margin: 0 auto; max-width: 42rem; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.6rem; line-height: 1.4; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.15rem; margin-top: 2.25rem; }
+  .lead { color: #555; margin-top: 0; }
+  ul { padding-left: 1.3rem; }
+  li { margin: 0.35rem 0; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #ccc; font-size: 0.9rem; }
+  footer a { margin-right: 1rem; }
+  .note { font-size: 0.9rem; color: #555; }
+  @media (prefers-color-scheme: dark) {
+    .lead, .note { color: #aaa; }
+    footer { border-top-color: #444; }
+  }
+</style>
+</head>
+<body>
+
+<h1>URL Playlist Maker</h1>
+<p class="lead">YouTubeのURLリストから再生リストを作成・追加する、個人用のローカルツールです。</p>
+
+<h2>このツールでできること</h2>
+<ul>
+  <li>改行区切りで貼り付けたテキストから、YouTubeの動画URLを自動で抽出します</li>
+  <li><code>youtube.com/watch</code>、<code>youtu.be</code>、<code>youtube.com/shorts</code> の各形式に対応します</li>
+  <li>重複する動画を除外し、貼り付けた順序を保ったまま並べます</li>
+  <li>新しい再生リストを作成するか、既存の再生リストに追加するかを選べます</li>
+  <li>公開・限定公開・非公開を選択できます</li>
+  <li>既存の再生リストに含まれている動画はスキップできます</li>
+  <li>実行前に、対象のYouTubeチャンネル名とチャンネルIDを画面で確認できます</li>
+  <li>成功件数・スキップ件数・失敗件数と、失敗したURLを一覧表示します</li>
+</ul>
+
+<h2>構成</h2>
+<p>
+ブラウザ拡張機能と、同じパソコン上で動作するローカルの認証補助サーバーで構成されています。
+どちらも開発者本人のパソコン上だけで動作し、外部に公開されたサーバーはありません。
+再生リストの作成・追加は、Googleの公式API（YouTube Data API v3）を通じて行います。
+</p>
+
+<h2>利用するGoogleのアクセス権限</h2>
+<p>
+このツールは、Googleアカウントの認証（OAuth 2.0）を通じて次の権限のみを要求します。
+</p>
+<ul>
+  <li><code>https://www.googleapis.com/auth/youtube</code> — 認証したYouTubeチャンネルの再生リストを作成・更新するために必要です</li>
+</ul>
+<p class="note">
+取得した情報の取り扱いについては<a href="privacy.html">プライバシーポリシー</a>に記載しています。
+</p>
+
+<h2>YouTube API Services の利用について</h2>
+<p>
+  本ツールは YouTube API Services を使用しています。本ツールの利用には
+  <a href="https://www.youtube.com/t/terms">YouTube 利用規約</a>が適用され、
+  Google による情報の取り扱いについては
+  <a href="http://www.google.com/policies/privacy">Google プライバシーポリシー</a>をご確認ください。
+</p>
+
+<h2>提供範囲</h2>
+<p>
+このツールは開発者本人が自分のYouTubeチャンネルを管理するために作成した個人用ツールで、
+一般に配布・公開していません。ソフトウェアの提供・販売・サポートは行っていません。
+</p>
+
+<h2>お問い合わせ</h2>
+<p>
+  お問い合わせは、GitHubのIssuesで受け付けています。<br>
+  <a href="https://github.com/pacimon/playlist-maker-site/issues">https://github.com/pacimon/playlist-maker-site/issues</a>
+</p>
+<p class="note">
+  GitHubのIssuesは誰でも閲覧できる公開の場です。氏名、住所、電話番号、メールアドレスなどの個人情報や、
+  パスワード、アクセストークン、クライアントシークレットなどの認証情報は書き込まないでください。
+</p>
+
+<footer>
+  <a href="privacy.html">プライバシーポリシー</a>
+  <a href="terms.html">利用規約</a>
+  <a href="https://www.youtube.com/t/terms">YouTube 利用規約</a>
+  <a href="http://www.google.com/policies/privacy">Google プライバシーポリシー</a>
+  <p class="note">
+    本ツールは個人が開発したものであり、Google LLCおよびYouTubeとは関係ありません。
+    YouTubeはGoogle LLCの商標です。
+  </p>
+  <p class="note">最終更新: 2026年12月8日</p>
+</footer>
+
+</body>
+</html>

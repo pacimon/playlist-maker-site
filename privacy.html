@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー - URL Playlist Maker</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+         line-height: 1.8; margin: 0 auto; max-width: 42rem; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.5rem; line-height: 1.4; }
+  h2 { font-size: 1.1rem; margin-top: 2.25rem; }
+  ul { padding-left: 1.3rem; }
+  li { margin: 0.35rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.95rem; }
+  th, td { border: 1px solid #ccc; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #ccc; font-size: 0.9rem; }
+  footer a { margin-right: 1rem; }
+  .note { font-size: 0.9rem; color: #555; }
+  @media (prefers-color-scheme: dark) {
+    .note { color: #aaa; }
+    th, td { border-color: #444; }
+    footer { border-top-color: #444; }
+  }
+</style>
+</head>
+<body>
+
+<h1>プライバシーポリシー</h1>
+<p class="note">対象: URL Playlist Maker（以下「本ツール」）／ 最終更新: 2026年12月8日</p>
+
+<p>
+本ツールは、開発者本人が自分のYouTubeチャンネルを管理するために使用する個人用のローカルツールです。
+外部に公開されたサーバーは存在せず、処理は利用者本人のパソコン内で完結します
+（認証を補助するサーバーも同じパソコン内だけで動作します）。
+利用者の情報を外部に収集・蓄積する仕組みはありません。
+本ポリシーは、本ツールがGoogleアカウントから取得する情報の範囲と、その取り扱いを説明します。
+</p>
+
+<h2>1. 取得する情報</h2>
+<p>本ツールは、Googleアカウントの認証（OAuth 2.0）により次の情報を取得します。</p>
+<table>
+  <tr><th>情報</th><th>取得方法</th><th>利用目的</th></tr>
+  <tr>
+    <td>アクセストークン、リフレッシュトークン</td>
+    <td>Google OAuth 2.0</td>
+    <td>YouTube Data APIを呼び出すための認証。再認証の頻度を減らすため</td>
+  </tr>
+  <tr>
+    <td>YouTubeチャンネル名、チャンネルID</td>
+    <td>YouTube Data API v3（channels.list, mine=true）</td>
+    <td>操作対象のチャンネルを画面に表示し、誤ったチャンネルへの書き込みを防ぐため</td>
+  </tr>
+  <tr>
+    <td>再生リストの一覧（名称、ID、公開設定）</td>
+    <td>YouTube Data API v3（playlists.list, mine=true）</td>
+    <td>追加先の再生リストを選択できるようにするため</td>
+  </tr>
+  <tr>
+    <td>再生リスト内の動画ID</td>
+    <td>YouTube Data API v3（playlistItems.list）</td>
+    <td>すでに含まれている動画をスキップするため</td>
+  </tr>
+  <tr>
+    <td>利用者が入力したテキストおよびYouTube URL</td>
+    <td>画面への入力</td>
+    <td>動画IDの抽出と再生リストへの追加のため</td>
+  </tr>
+</table>
+
+<p>
+本ツールが要求するアクセス権限は
+<code>https://www.googleapis.com/auth/youtube</code> のみです。
+氏名、メールアドレス、連絡先、位置情報、閲覧履歴、支払い情報は取得しません。
+</p>
+
+<h2>2. 情報の保存場所</h2>
+<ul>
+  <li>
+    アクセストークンとリフレッシュトークンは、本ツールを動作させているパソコンのローカルファイルに
+    保存します（保存先はアプリケーション専用のディレクトリ、ファイル権限は所有者のみ読み書き可能）。
+    これらのトークンは、Googleの認証エンドポイントおよびYouTube Data APIへの正規の通信
+    （アクセストークンの取得・更新、再生リストの操作）にのみ使用し、
+    それ以外のサーバーへの送信やクラウドストレージへの同期は行いません。
+  </li>
+  <li>
+    ブラウザ拡張機能は、アクセストークンと入力途中の下書き（貼り付けたテキスト、選択した追加先、
+    公開設定）を拡張機能のローカルストレージに保存します。これも同じパソコン内にのみ保存されます。
+  </li>
+  <li>
+    ブラウザ拡張機能とローカル補助サーバーの間の通信に使う接続トークンを、
+    拡張機能のローカルストレージに保存します。これはパソコン内部の通信を保護するための値で、
+    Googleアカウントの情報ではありません。
+  </li>
+  <li>
+    同じ接続トークンは、照合のためローカル補助サーバー側でも同じパソコン内のファイルに保存します
+    （アプリケーション専用のディレクトリ、所有者のみ読み書き可能）。削除方法は第6節に記載します。
+  </li>
+  <li>データベース、外部ストレージ、クラウドバックアップは使用しません。</li>
+</ul>
+
+<h2>3. 情報の送信先</h2>
+<p>本ツールが通信する相手は、次のGoogleのエンドポイントと、同じパソコン上のローカル補助サーバーのみです。</p>
+<ul>
+  <li><code>accounts.google.com</code> — 認証画面の表示</li>
+  <li><code>oauth2.googleapis.com</code> — アクセストークンの取得と更新</li>
+  <li><code>www.googleapis.com</code> — YouTube Data API v3の呼び出し</li>
+  <li><code>127.0.0.1</code>（同一パソコン内のローカル補助サーバー） — トークンの保管と更新</li>
+</ul>
+
+<h2>4. 第三者提供・二次利用について</h2>
+<ul>
+  <li>取得した情報を第三者に提供、共有、販売、譲渡することはありません。</li>
+  <li>広告配信、ターゲティング、プロファイリングに利用しません。</li>
+  <li>アクセス解析ツール、計測タグ、トラッキング用Cookieを使用しません。</li>
+  <li>機械学習モデルの学習データとして利用しません。</li>
+  <li>人手による閲覧は行いません。</li>
+</ul>
+
+<h2>5. YouTube API Services の利用とGoogleユーザーデータの限定利用</h2>
+<p>
+<strong>本ツールは YouTube API Services を使用しています。</strong>
+本ツールの利用には <a href="https://www.youtube.com/t/terms">YouTube 利用規約</a> が適用されます。
+Google による個人データの取り扱いについては
+<a href="http://www.google.com/policies/privacy">Google プライバシーポリシー</a>
+（http://www.google.com/policies/privacy）をご確認ください。
+</p>
+<p>
+本ツールがGoogle APIから取得した情報の利用および他者への移転は、
+Google API サービスのユーザーデータに関するポリシー
+（Limited Use の要件を含む）に準拠します。
+取得した情報は、本ページの「1. 取得する情報」に記載した目的、
+すなわち認証したチャンネルの再生リストを作成・更新する機能の提供にのみ使用します。
+</p>
+
+<h2>6. 保存期間と削除方法</h2>
+<ul>
+  <li>
+    保存したトークンは、本ツールの「ログアウト」操作によってローカルのトークンファイルから削除されます。
+  </li>
+  <li>
+    ブラウザ拡張機能を削除すると、拡張機能のローカルストレージに保存された情報も削除されます。
+  </li>
+  <li>
+    付与したアクセス権限は、Googleのセキュリティ設定ページ
+    <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>
+    からいつでも取り消せます。取り消した場合、保存済みのトークンは無効になります。
+  </li>
+  <li>
+    APIから取得した情報（チャンネル名、チャンネルID、再生リストの一覧、再生リスト内の動画ID）は、
+    画面表示と処理のために一時的に取得するだけで、継続的には保存しません。
+    追加先として選択した再生リストのIDのみ下書きとして保持し、ログアウト操作で消去されます。
+  </li>
+  <li>
+    保存済みデータの削除を希望する場合は、本ポリシー末尾の連絡先から要請してください。
+    要請を受けてから7日以内に削除します。
+  </li>
+  <li>
+    接続トークンは、ブラウザ拡張機能を削除すると拡張機能側から消えます。
+    ローカル補助サーバー側のファイルは、アプリケーション専用のディレクトリ内にある
+    接続トークンのファイルを削除し、補助サーバーを再起動すると新しい値に置き換わります。
+  </li>
+  <li>
+    本ツール内でデータを削除しても、YouTube側に保存されているデータ
+    （再生リストやその内容そのもの）には影響しません。
+    YouTube上のデータを変更・削除する場合はYouTubeの画面から操作してください。
+  </li>
+</ul>
+
+<h2>7. 安全管理</h2>
+<ul>
+  <li>Googleとの通信はすべてHTTPSで行います。認証補助サーバーとの通信は同一パソコン内で完結し、外部ネットワークへは出ません。</li>
+  <li>トークンファイルは所有者のみが読み書きできる権限で保存します。</li>
+  <li>クライアントシークレットなどの秘密情報はソースコードに埋め込まず、ローカルの設定ファイルから読み込みます。</li>
+  <li>認証補助サーバーは同一パソコン内（ループバックアドレス）のみで待ち受け、外部からは接続できません。</li>
+  <li>
+    認証補助サーバーは、接続トークンを持たない要求と、想定外の宛先からの要求を拒否します。
+    これにより、ブラウザで開いた他のページから保存済みの情報へアクセスされることを防いでいます。
+  </li>
+  <li>本ツールは一般に配布しておらず、開発者本人以外の利用者はいません。</li>
+</ul>
+
+<h2>8. 本ポリシーの変更</h2>
+<p>
+内容を変更する場合は、本ページを更新し、最終更新日を改めます。
+</p>
+
+<h2>9. お問い合わせ</h2>
+<p>
+  お問い合わせは、GitHubのIssuesで受け付けています。<br>
+  <a href="https://github.com/pacimon/playlist-maker-site/issues">https://github.com/pacimon/playlist-maker-site/issues</a>
+</p>
+<p class="note">
+  GitHubのIssuesは誰でも閲覧できる公開の場です。氏名、住所、電話番号、メールアドレスなどの個人情報や、
+  パスワード、アクセストークン、クライアントシークレットなどの認証情報は書き込まないでください。
+</p>
+
+<footer>
+  <a href="index.html">ホーム</a>
+  <a href="terms.html">利用規約</a>
+  <p class="note">
+    本ツールは個人が開発したものであり、Google LLCおよびYouTubeとは関係ありません。
+  </p>
+</footer>
+
+</body>
+</html>
